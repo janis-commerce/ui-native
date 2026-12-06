@@ -45,8 +45,8 @@ const validClientNameMarginLeft = scaledForDevice(16, horizontalScale);
 const validHeaderExtraPadding = scaledForDevice(8, moderateScale);
 const validMenuPaddingTop = scaledForDevice(12, moderateScale);
 const validBrandPaddingVertical = scaledForDevice(16, moderateScale);
-const validLogoWidth = scaledForDevice(94, horizontalScale);
-const validLogoHeight = scaledForDevice(22, moderateScale);
+const LOGO_WIDTH = 94;
+const LOGO_HEIGHT = 22;
 
 const styles = StyleSheet.create({
 	container: {
@@ -228,7 +228,7 @@ const Menu: FC<MenuProps> = ({
 				/>
 				<View style={styles.footerDivider} />
 				<View style={styles.brandFooter}>
-					<Svg name="janis-commerce-logo" width={validLogoWidth} height={validLogoHeight} />
+					<Svg name="janis-commerce-logo" width={LOGO_WIDTH} height={LOGO_HEIGHT} />
 					<Typography type="body" size="small" color={grey[400]}>
 						{versionLabel}
 					</Typography>

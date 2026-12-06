@@ -137,16 +137,16 @@ exports[`LoadingFullScreen component render correct render only the loading 1`] 
       </View>
       <View>
         <View
-          height={108.5}
-          width={156.5}
+          height={52}
+          width={75}
         >
           <RNSVGSvgView
             align="xMidYMid"
-            bbHeight={108.5}
-            bbWidth={156.5}
+            bbHeight={52}
+            bbWidth={75}
             fill="none"
             focusable={false}
-            height={108.5}
+            height={52}
             meetOrSlice={0}
             minX={0}
             minY={0}
@@ -158,14 +158,14 @@ exports[`LoadingFullScreen component render correct render only the loading 1`] 
                 },
                 {
                   "flex": 0,
-                  "height": 108,
-                  "width": 156,
+                  "height": 52,
+                  "width": 75,
                 },
               ]
             }
             vbHeight={56}
             vbWidth={60}
-            width={156.5}
+            width={75}
             xmlns="http://www.w3.org/2000/svg"
           >
             <RNSVGGroup
@@ -425,16 +425,16 @@ exports[`LoadingFullScreen component render correct renders well the loading nex
       </View>
       <View>
         <View
-          height={108.5}
-          width={156.5}
+          height={52}
+          width={75}
         >
           <RNSVGSvgView
             align="xMidYMid"
-            bbHeight={108.5}
-            bbWidth={156.5}
+            bbHeight={52}
+            bbWidth={75}
             fill="none"
             focusable={false}
-            height={108.5}
+            height={52}
             meetOrSlice={0}
             minX={0}
             minY={0}
@@ -446,14 +446,14 @@ exports[`LoadingFullScreen component render correct renders well the loading nex
                 },
                 {
                   "flex": 0,
-                  "height": 108,
-                  "width": 156,
+                  "height": 52,
+                  "width": 75,
                 },
               ]
             }
             vbHeight={56}
             vbWidth={60}
-            width={156.5}
+            width={75}
             xmlns="http://www.w3.org/2000/svg"
           >
             <RNSVGGroup

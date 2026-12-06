@@ -4,7 +4,7 @@ import Loading from 'atoms/Loading';
 import Svg from 'atoms/Svg';
 import {grey, white} from 'theme/palette';
 import {Names} from 'atoms/Svg';
-import {moderateScale, horizontalScale, scaledForDevice} from 'scale';
+import {moderateScale, scaledForDevice} from 'scale';
 
 interface ILoadingFullScreen extends ModalProps {
 	isLoading: boolean;
@@ -17,8 +17,8 @@ interface ILoadingFullScreen extends ModalProps {
 const validFontSize = scaledForDevice(16, moderateScale);
 const validLineHeight = scaledForDevice(24, moderateScale);
 const validMarginTop = scaledForDevice(25, moderateScale);
-const validWidth = scaledForDevice(36, horizontalScale);
-const validHeight = scaledForDevice(25, moderateScale);
+const ICON_WIDTH = 36;
+const ICON_HEIGHT = 25;
 
 const styles = StyleSheet.create({
 	ContainerStyles: {
@@ -52,7 +52,7 @@ const LoadingFullScreen = ({
 		<Modal visible={isLoading} transparent animationType="fade" testID="loading modal" {...props}>
 			<View style={[styles.ContainerStyles, style]}>
 				<Loading isLoading={isLoading} duration={spinnerDuration}>
-					<Svg name={svgName} width={validWidth} height={validHeight} />
+					<Svg name={svgName} width={ICON_WIDTH} height={ICON_HEIGHT} />
 				</Loading>
 				{hasTextPassed && <Text style={styles.TextStyles}>{text}</Text>}
 			</View>

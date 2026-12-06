@@ -136,4 +136,11 @@ describe('Menu component', () => {
 		const {root} = create(<Menu {...defaultProps} />);
 		expect(root.findByType(Svg).props.name).toBe('janis-commerce-logo');
 	});
+
+	it('passes the design size to the logo, which Svg scales itself', () => {
+		const {root} = create(<Menu {...defaultProps} />);
+		const logo = root.findByType(Svg);
+		expect(logo.props.width).toBe(94);
+		expect(logo.props.height).toBe(22);
+	});
 });
