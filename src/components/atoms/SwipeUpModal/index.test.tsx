@@ -105,6 +105,17 @@ describe('SwipeUpModal', () => {
 			expect(onClose).not.toHaveBeenCalled();
 		});
 
+		it('is not called when the sheet finishes closing after the screen unmounted', () => {
+			const onClose = jest.fn();
+			const renderer = renderModal({onClose});
+			const {onDismiss} = getModalProps(renderer);
+
+			act(() => renderer.unmount());
+			act(() => onDismiss());
+
+			expect(onClose).not.toHaveBeenCalled();
+		});
+
 		it('does not fail when the sheet is dismissed without onClose', () => {
 			const renderer = renderModal();
 

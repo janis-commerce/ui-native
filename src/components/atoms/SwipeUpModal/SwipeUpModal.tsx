@@ -34,6 +34,15 @@ const SwipeUpModal = ({
 	// A screen without onClose keeps isOpen true after a gesture close, so back must stop being
 	// consumed once the sheet is actually gone.
 	const isPresentedRef = useRef(false);
+	// When the screen unmounts with the sheet open, bottom-sheet still animates it closed and fires
+	// onDismiss afterwards; onClose must not run once the user is on another screen.
+	const isMountedRef = useRef(true);
+	useEffect(
+		() => () => {
+			isMountedRef.current = false;
+		},
+		[]
+	);
 
 	const contentHeightSnapPoints = useMemo(() => ['CONTENT_HEIGHT'], []);
 	const {animatedSnapPoints, animatedHandleHeight, animatedContentHeight, handleContentLayout} =
@@ -79,7 +88,7 @@ const SwipeUpModal = ({
 
 	const handleDismiss = useCallback(() => {
 		isPresentedRef.current = false;
-		if (isOpenRef.current) {
+		if (isOpenRef.current && isMountedRef.current) {
 			onClose?.();
 		}
 	}, [onClose]);
