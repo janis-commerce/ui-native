@@ -3,53 +3,27 @@ name: NPM Publish
 on:
   push:
     tags:
-      - '*'
-      - '!*-beta*'
-      - '!*-alpha*'
-      - '!*-rc*'
+      - '**'
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install
-      - run: npm run lint
-      - run: npm run test:coverage
-
-  publish-npm:
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org/
-      - run: npm install
-      - run: npm run build
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
-
-  send-slack-message:
-    needs: publish-npm
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: bash ./scripts/release-notes.sh
-        env:
-          RELEASE_SLACK_WEBHOOK_URL: ${{secrets.RELEASE_SLACK_WEBHOOK_URL}}
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: janis-commerce/.github/.github/workflows/npm-publish.yml@master
+    with:
+      install-command: npm ci
+      cache: true
+      run-lint: true
+      slack-username: Janis ui-native
+    secrets:
+      npm_token: ${{ secrets.npm_token }}
+      SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
 
   build-and-deploy-storybooks:
-    needs: publish-npm
+    needs: publish
+    # Prereleases share the tag trigger with releases; the published docs only follow stable versions.
+    if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-latest
 
     environment:
