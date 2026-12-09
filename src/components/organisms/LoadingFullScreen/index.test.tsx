@@ -1,6 +1,7 @@
 import 'react-native';
 import React from 'react';
 import {create} from 'react-test-renderer';
+import Svg from 'atoms/Svg';
 import LoadingFullScreen from './index';
 
 jest.mock('react-native/src/private/animated/NativeAnimatedHelper');
@@ -25,6 +26,13 @@ describe('LoadingFullScreen component', () => {
 		it('renders well the loading next to the passed text', () => {
 			const {toJSON} = create(<LoadingFullScreen isLoading text="Lorem ipsum" />);
 			expect(toJSON()).toMatchSnapshot();
+		});
+
+		it('passes the design size to the icon, which Svg scales itself', () => {
+			const {root} = create(<LoadingFullScreen isLoading />);
+			const icon = root.findByType(Svg);
+			expect(icon.props.width).toBe(36);
+			expect(icon.props.height).toBe(25);
 		});
 	});
 });
