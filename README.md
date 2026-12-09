@@ -123,6 +123,47 @@ const Modal = () => {
 - **Changing `date` while the modal is open:** the library reacts to the `date` prop and repositions the wheel.
 - **Web / Storybook web:** `react-native-date-picker` is a native-only module (no `react-native-web` implementation), so the component does not render in the web Storybook. Preview it in the on-device Storybook (Android/iOS).
 
+## SwipeUpModal
+
+A sheet drawn above the whole app, tab bar included. Same peer dependencies as `SwipeUp`.
+
+### Provider
+
+Wrap only the app content with `SwipeUpModalProvider`, so the `Toast` stays above any sheet. Import it from `@janiscommerce/ui-native`, never from `@gorhom/bottom-sheet`: another copy of the library would have its own context. Without the provider, `SwipeUpModal` throws.
+
+```js
+import {SwipeUpModalProvider} from '@janiscommerce/ui-native';
+
+const App = () => (
+	<GestureHandlerRootView style={{flex: 1}}>
+		<SwipeUpModalProvider>
+			<Main />
+		</SwipeUpModalProvider>
+		<Toast config={configToast} />
+	</GestureHandlerRootView>
+);
+```
+
+### Usage
+
+```js
+const [isOpen, setIsOpen] = useState(false);
+
+<SwipeUpModal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+	<Content />
+</SwipeUpModal>;
+```
+
+- `isOpen`: `true` opens the sheet, `false` closes it with its animation.
+- `onClose`: called when the sheet closes without the screen asking for it (drag down, backdrop tap, Android back button). Set `isOpen` to `false` there, or the sheet cannot be opened again.
+- `showBackdrop` (default `true`): dims the screen behind and closes the sheet on tap.
+- Without `snapPoints` the sheet fits its content height. Pass `snapPoints` for scrollable content (`SwipeUpScrollView`, `SwipeUpFlatList`).
+- Any other prop goes straight to `BottomSheetModal` of `@gorhom/bottom-sheet` v4, e.g. `stackBehavior`: `replace` (default) minimizes the open sheet and brings it back when the new one closes, `push` opens on top of it. `onDismiss` is ignored: use `onClose`.
+
+### Restriction
+
+The sheet content is rendered at the provider, outside the screen that opens it, so components rendered **inside** the sheet cannot use that screen's navigation hooks (`useNavigation`, `useRoute`, `useFocusEffect`, ...). Call them in the component that renders `SwipeUpModal` and pass the values down.
+
 ## Usage Example
 
 A quick example of how to import a component and start using **@janiscommerce/ui-native**:

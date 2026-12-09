@@ -18,12 +18,30 @@ jest.mock('react-native-reanimated', () => {
 
 jest.mock('@gorhom/bottom-sheet', () => {
 	const react = require('react-native');
+	const {createContext, createElement, forwardRef, useImperativeHandle} = require('react');
+	const mockModalContext = createContext(null);
+	const mockBottomSheetModal = forwardRef(({children, ...props}, ref) => {
+		useImperativeHandle(ref, () => mockBottomSheetModal.methods);
+		return createElement(react.View, props, children);
+	});
+	mockBottomSheetModal.methods = {present: jest.fn(), dismiss: jest.fn()};
 	return {
 		__esModule: true,
 		default: react.View,
 		BottomSheetScrollView: react.ScrollView,
 		BottomSheetFlatList: react.FlatList,
 		BottomSheetView: react.View,
+		BottomSheetBackdrop: react.View,
+		BottomSheetModal: mockBottomSheetModal,
+		BottomSheetModalProvider: ({children}) =>
+			createElement(mockModalContext.Provider, {value: {}}, children),
+		useBottomSheetModalInternal: () => require('react').useContext(mockModalContext),
+		useBottomSheetDynamicSnapPoints: () => ({
+			animatedSnapPoints: {value: []},
+			animatedHandleHeight: {value: 0},
+			animatedContentHeight: {value: 0},
+			handleContentLayout: jest.fn(),
+		}),
 	};
 });
 

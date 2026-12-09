@@ -11,6 +11,7 @@ import Switch from 'atoms/Switch';
 import Svg from 'atoms/Svg';
 import SwipeUp from 'atoms/SwipeUp';
 import {SwipeUpFlatList, SwipeUpScrollView, SwipeUpView} from 'atoms/SwipeUp/childComponents';
+import SwipeUpModal, {SwipeUpModalProvider} from 'atoms/SwipeUpModal';
 import Text from 'atoms/Text';
 import BaseInput from 'atoms/BaseInput';
 import Typography from 'atoms/Typography';
@@ -73,6 +74,8 @@ export {
 	SwipeUpFlatList,
 	SwipeUpScrollView,
 	SwipeUpView,
+	SwipeUpModal,
+	SwipeUpModalProvider,
 	Carousel,
 	ProgressBar,
 	List,
