@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] 2026-12-09
+
+### Added
+
+- `SwipeUpModal`: a bottom sheet that opens above the whole app, tab bar included
+
+### Changed
+
+- `HomeTemplate`'s background uses less memory and renders faster on Android
+
+### Fixed
+
+- `Menu` logo and `LoadingFullScreen` icon now render at their designed size on every screen
+
 ## [2.9.0] 2026-11-23
 
 ### Added
