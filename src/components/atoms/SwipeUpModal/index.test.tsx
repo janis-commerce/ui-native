@@ -116,6 +116,72 @@ describe('SwipeUpModal', () => {
 			expect(onClose).not.toHaveBeenCalled();
 		});
 
+		describe('screen reopens the sheet before it finishes closing', () => {
+			const setOpen = (renderer: ReactTestRenderer, isOpen: boolean, onClose: jest.Mock) =>
+				act(() => {
+					renderer.update(
+						<SwipeUpModalProvider>
+							<SwipeUpModal isOpen={isOpen} onClose={onClose}>
+								{content}
+							</SwipeUpModal>
+						</SwipeUpModalProvider>
+					);
+				});
+
+			it('presents it again instead of calling onClose', () => {
+				const onClose = jest.fn();
+				const renderer = renderModal({onClose});
+				setOpen(renderer, false, onClose);
+				setOpen(renderer, true, onClose);
+				present.mockClear();
+
+				act(() => getModalProps(renderer).onDismiss());
+
+				expect(present).toHaveBeenCalledTimes(1);
+				expect(onClose).not.toHaveBeenCalled();
+			});
+
+			it('calls onClose on a later user close when the dismiss was ignored while opening', () => {
+				const onClose = jest.fn();
+				const renderer = renderModal({onClose});
+				setOpen(renderer, false, onClose);
+				setOpen(renderer, true, onClose);
+				act(() => getModalProps(renderer).onChange(0));
+				present.mockClear();
+
+				act(() => getModalProps(renderer).onDismiss());
+
+				expect(onClose).toHaveBeenCalledTimes(1);
+				expect(present).not.toHaveBeenCalled();
+			});
+
+			it('calls onClose on a user close after a screen close that already finished', () => {
+				const onClose = jest.fn();
+				const renderer = renderModal({onClose});
+				setOpen(renderer, false, onClose);
+				act(() => getModalProps(renderer).onDismiss());
+				setOpen(renderer, true, onClose);
+				present.mockClear();
+
+				act(() => getModalProps(renderer).onDismiss());
+
+				expect(onClose).toHaveBeenCalledTimes(1);
+				expect(present).not.toHaveBeenCalled();
+			});
+
+			it('calls onClose on a user close after the screen closed a sheet that was not on screen', () => {
+				const onClose = jest.fn();
+				const renderer = renderModal({isOpen: false, onClose});
+				setOpen(renderer, true, onClose);
+				present.mockClear();
+
+				act(() => getModalProps(renderer).onDismiss());
+
+				expect(onClose).toHaveBeenCalledTimes(1);
+				expect(present).not.toHaveBeenCalled();
+			});
+		});
+
 		it('does not fail when the sheet is dismissed without onClose', () => {
 			const renderer = renderModal();
 
@@ -257,6 +323,30 @@ describe('SwipeUpModal', () => {
 			});
 
 			expect(remove).toHaveBeenCalledTimes(1);
+		});
+
+		it('calls onClose when pressed while the screen closes and reopens the sheet', () => {
+			const onClose = jest.fn();
+			const renderer = renderModal({onClose});
+			const setOpen = (isOpen: boolean) =>
+				act(() => {
+					renderer.update(
+						<SwipeUpModalProvider>
+							<SwipeUpModal isOpen={isOpen} onClose={onClose}>
+								{content}
+							</SwipeUpModal>
+						</SwipeUpModalProvider>
+					);
+				});
+			setOpen(false);
+			setOpen(true);
+			present.mockClear();
+
+			pressBack();
+			act(() => getModalProps(renderer).onDismiss());
+
+			expect(onClose).toHaveBeenCalledTimes(1);
+			expect(present).not.toHaveBeenCalled();
 		});
 
 		it('lets the press through once the sheet is gone but the screen kept it open', () => {

@@ -34,6 +34,10 @@ const SwipeUpModal = ({
 	// A screen without onClose keeps isOpen true after a gesture close, so back must stop being
 	// consumed once the sheet is actually gone.
 	const isPresentedRef = useRef(false);
+	// bottom-sheet 4.x ignores present() while the dismiss animation runs, so a screen that reopens
+	// the sheet in that window only finds out when it finishes closing, and must not see it as a
+	// user close.
+	const isClosingByScreenRef = useRef(false);
 	// When the screen unmounts with the sheet open, bottom-sheet still animates it closed and fires
 	// onDismiss afterwards; onClose must not run once the user is on another screen.
 	const isMountedRef = useRef(true);
@@ -48,14 +52,25 @@ const SwipeUpModal = ({
 	const {animatedSnapPoints, animatedHandleHeight, animatedContentHeight, handleContentLayout} =
 		useBottomSheetDynamicSnapPoints(contentHeightSnapPoints);
 
+	const present = useCallback(() => {
+		modalRef.current?.present();
+		isPresentedRef.current = true;
+	}, []);
+
+	const dismissFromScreen = useCallback(() => {
+		// With nothing on screen dismiss() never ends in onDismiss, and the mark would survive
+		// until the next user close and reopen the sheet.
+		isClosingByScreenRef.current = isPresentedRef.current;
+		modalRef.current?.dismiss();
+	}, []);
+
 	useEffect(() => {
 		if (isOpen) {
-			modalRef.current?.present();
-			isPresentedRef.current = true;
+			present();
 		} else {
-			modalRef.current?.dismiss();
+			dismissFromScreen();
 		}
-	}, [isOpen]);
+	}, [isOpen, present, dismissFromScreen]);
 
 	// The sheet is drawn at the app root, so without this back would navigate the screen underneath
 	// and leave the sheet open. Registered after the navigator's listener, it runs first. Web is left
@@ -68,6 +83,8 @@ const SwipeUpModal = ({
 			if (!isPresentedRef.current) {
 				return false;
 			}
+			// A back pressed while the screen's close still runs is a user close, not a reopen.
+			isClosingByScreenRef.current = false;
 			modalRef.current?.dismiss();
 			return true;
 		});
@@ -78,20 +95,31 @@ const SwipeUpModal = ({
 	// asked for in that window is applied once the sheet settles.
 	const handleChange = useCallback(
 		(index: number) => {
-			if (index >= 0 && !isOpenRef.current) {
-				modalRef.current?.dismiss();
+			if (index >= 0) {
+				// A dismiss() ignored while opening leaves the mark set even if the screen reopened it.
+				isClosingByScreenRef.current = false;
+				if (!isOpenRef.current) {
+					dismissFromScreen();
+				}
 			}
 			onChange?.(index);
 		},
-		[onChange]
+		[onChange, dismissFromScreen]
 	);
 
 	const handleDismiss = useCallback(() => {
+		const wasClosedByScreen = isClosingByScreenRef.current;
+		isClosingByScreenRef.current = false;
 		isPresentedRef.current = false;
-		if (isOpenRef.current && isMountedRef.current) {
-			onClose?.();
+		if (!isOpenRef.current || !isMountedRef.current) {
+			return;
 		}
-	}, [onClose]);
+		if (wasClosedByScreen) {
+			present();
+			return;
+		}
+		onClose?.();
+	}, [onClose, present]);
 
 	const fitContentProps = {
 		// bottom-sheet 4.x types its own derived snap points against reanimated 2, and the
