@@ -19,7 +19,6 @@ export interface HomeTemplateProps {
 	userName: string;
 	greeting: string;
 	appName?: string;
-	avatarBgColor?: string;
 	environment?: EnvironmentType;
 	client?: ClientInfo;
 	modules: ModuleConfig[];
@@ -80,7 +79,6 @@ const HomeTemplate: FC<HomeTemplateProps> = ({
 	userName,
 	greeting,
 	appName,
-	avatarBgColor,
 	environment,
 	client,
 	modules,
@@ -102,7 +100,6 @@ const HomeTemplate: FC<HomeTemplateProps> = ({
 		<View style={styles.container} testID={testID}>
 			<Header
 				onMenuPress={menu?.openMenu}
-				avatarBgColor={avatarBgColor}
 				client={client}
 				testID={composeTestID(testID, 'header')}
 			/>

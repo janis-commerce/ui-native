@@ -4,6 +4,8 @@ import {View} from 'react-native';
 import Skeleton from 'atoms/Skeleton';
 import Svg from 'atoms/Svg';
 import Avatar from 'molecules/Avatar';
+import ClientAvatar from 'molecules/ClientAvatar';
+import {white} from 'theme/palette';
 import Menu from './index';
 
 const defaultProps = {
@@ -116,15 +118,29 @@ describe('Menu component', () => {
 		const {root} = create(
 			<Menu
 				{...defaultProps}
-				client={{name: 'fizzmodarg', logoUrl: 'https://example.com/logo.png'}}
+				client={{name: 'Janis Commerce', logoUrl: 'https://example.com/logo.png'}}
 				testID="menu"
 			/>
 		);
 		const clientRow = root.findByProps({testID: 'menu-client'});
-		const clientAvatar = clientRow.findByType(Avatar);
-		expect(clientAvatar.props.imageUrl).toBe('https://example.com/logo.png');
-		expect(clientAvatar.props.placeholder).toBe('fizzmodarg');
-		expect(clientRow.findByProps({children: 'fizzmodarg'})).toBeTruthy();
+		const clientAvatar = clientRow.findByType(ClientAvatar);
+		expect(clientAvatar.props.client).toEqual({
+			name: 'Janis Commerce',
+			logoUrl: 'https://example.com/logo.png',
+		});
+		expect(clientRow.findByProps({children: 'Janis Commerce'})).toBeTruthy();
+	});
+
+	it('uses white.dark as the user avatar background when the app sends none', () => {
+		const {root} = create(<Menu {...defaultProps} />);
+		expect(root.findByType(Avatar).props.bgColor).toBe(white.dark);
+	});
+
+	it('uses the user avatar background color the app sends', () => {
+		const {root} = create(
+			<Menu {...defaultProps} userInfo={{...defaultProps.userInfo, avatarBgColor: '#123456'}} />
+		);
+		expect(root.findByType(Avatar).props.bgColor).toBe('#123456');
 	});
 
 	it('does not render the client without a client name', () => {

@@ -135,7 +135,7 @@ describe('HomeTemplate component', () => {
 		const {root} = create(
 			<HomeTemplate
 				{...defaultProps}
-				client={{name: 'fizzmodarg', logoUrl: 'https://example.com/logo.png'}}
+				client={{name: 'Janis Commerce', logoUrl: 'https://example.com/logo.png'}}
 			/>
 		);
 		expect(root.findByType(Avatar).props.imageUrl).toBe('https://example.com/logo.png');
