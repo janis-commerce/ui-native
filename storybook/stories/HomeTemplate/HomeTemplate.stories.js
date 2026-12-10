@@ -39,12 +39,12 @@ const ShiftChipMock = () => (
 );
 
 const menuProps = {
-	userInfo: {name: 'Juan Carlos', email: 'juan.carlos@janiscommerce.com'},
+	userInfo: {name: 'John Doe', email: 'john.doe@janiscommerce.com'},
 	menuItems: [
 		{id: 'notifications', icon: 'bell', title: 'Notificaciones', onPress: () => {}, badge: 9},
 		{id: 'settings', icon: 'gear', title: 'Configuración', onPress: () => {}},
 	],
-	client: {name: 'fizzmodarg'},
+	client: {name: 'Janis Commerce'},
 	onLogout: () => {},
 	logoutLabel: 'Cerrar sesión',
 	versionLabel: 'Versión 2.8.0',
@@ -60,11 +60,11 @@ export const Complete = (props) => <HomeWithMenu {...props} />;
 
 Complete.storyName = 'Complete (Picking)';
 Complete.args = {
-	userName: 'Juan Carlos',
+	userName: 'John Doe',
 	greeting: 'Bienvenido,',
 	appName: 'Picking',
 	environment: 'beta',
-	client: {name: 'fizzmodarg'},
+	client: {name: 'Janis Commerce'},
 	modules: defaultModules,
 	sectionTitle: 'Seleccioná un módulo',
 	headerExtra: <ShiftChipMock />,
@@ -75,10 +75,37 @@ export const WithDisabledModules = (props) => <HomeWithMenu {...props} />;
 
 WithDisabledModules.storyName = 'With Disabled Modules';
 WithDisabledModules.args = {
-	userName: 'Pablo',
+	userName: 'John',
 	greeting: 'Bienvenido,',
 	appName: 'Picking',
 	environment: 'qa',
+	modules: modulesWithDisabled,
+	sectionTitle: 'Seleccioná un módulo',
+	loading: false,
+};
+
+const clientWithLogo = {
+	name: 'Janis Commerce',
+	logoUrl:
+		'https://cdn.id.janis.in/client-images/5ec2d43b70cd6700077c3aa1/964e3f17-17fd-4fa1-856f-79c5345176ae.png',
+	bgColor: '#FFFFFF',
+};
+
+const HomeWithClientMenu = (props) => (
+	<MenuProvider {...menuProps} client={clientWithLogo}>
+		<HomeTemplate {...props} />
+	</MenuProvider>
+);
+
+export const WithClientLogo = (props) => <HomeWithClientMenu {...props} />;
+
+WithClientLogo.storyName = 'With Client Logo';
+WithClientLogo.args = {
+	userName: 'John',
+	greeting: 'Bienvenido,',
+	appName: 'Inventory',
+	environment: 'qa',
+	client: clientWithLogo,
 	modules: modulesWithDisabled,
 	sectionTitle: 'Seleccioná un módulo',
 	loading: false,
@@ -88,7 +115,7 @@ export const LoadingState = (props) => <HomeWithMenu {...props} />;
 
 LoadingState.storyName = 'Loading State';
 LoadingState.args = {
-	userName: 'Juan Carlos',
+	userName: 'John Doe',
 	greeting: 'Bienvenido,',
 	modules: defaultModules,
 	sectionTitle: 'Seleccioná un módulo',
@@ -99,7 +126,7 @@ export const Minimal = (props) => <HomeWithMenu {...props} />;
 
 Minimal.storyName = 'Minimal (No extras)';
 Minimal.args = {
-	userName: 'Laura',
+	userName: 'Jane',
 	greeting: 'Bienvenida,',
 	modules: [
 		{id: 'delivery', icon: 'shipping_big_truck', title: 'Delivery', onPress: () => {}},
@@ -114,11 +141,11 @@ export const WMSExample = (props) => <HomeWithMenu {...props} />;
 
 WMSExample.storyName = 'WMS Example';
 WMSExample.args = {
-	userName: 'Carlos',
+	userName: 'John',
 	greeting: 'Bienvenido,',
 	appName: 'WMS',
 	environment: 'qa',
-	client: {name: 'Disco'},
+	client: {name: 'Janis Commerce'},
 	modules: [
 		{id: 'reception', icon: 'box_arrow_right', title: 'Ingreso de mercaderías', onPress: () => {}},
 		{

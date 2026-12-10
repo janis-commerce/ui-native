@@ -1,15 +1,14 @@
 import React, {FC} from 'react';
 import {View, StyleSheet, ViewStyle} from 'react-native';
 import MenuButton from 'atoms/MenuButton';
-import Avatar from 'molecules/Avatar';
+import ClientAvatar from 'molecules/ClientAvatar';
 import type {ClientInfo} from 'ts/interfaces/client';
-import {base, black, white} from 'theme/palette';
+import {base, black} from 'theme/palette';
 import {moderateScale, horizontalScale, scaledForDevice} from 'scale';
 import {composeTestID} from 'utils';
 
 export interface HeaderProps {
 	onMenuPress?: () => void;
-	avatarBgColor?: string;
 	client?: ClientInfo;
 	style?: ViewStyle;
 	testID?: string;
@@ -38,24 +37,12 @@ const styles = StyleSheet.create({
 	},
 });
 
-const Header: FC<HeaderProps> = ({
-	onMenuPress,
-	avatarBgColor = white.dark,
-	client,
-	style,
-	testID,
-}) => (
+const Header: FC<HeaderProps> = ({onMenuPress, client, style, testID}) => (
 	<View style={[styles.container, style]} testID={testID}>
 		{!!onMenuPress && <MenuButton onPress={onMenuPress} testID={composeTestID(testID, 'menu')} />}
 
 		{!!client?.name && (
-			<Avatar
-				customSize={validAvatarSize}
-				imageUrl={client.logoUrl}
-				placeholder={client.name}
-				bgColor={avatarBgColor}
-				style={styles.avatar}
-			/>
+			<ClientAvatar client={client} size={validAvatarSize} style={styles.avatar} />
 		)}
 	</View>
 );
