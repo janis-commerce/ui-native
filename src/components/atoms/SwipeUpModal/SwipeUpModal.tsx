@@ -149,11 +149,11 @@ const SwipeUpModal = ({
 		contentHeight: animatedContentHeight,
 	};
 	const sizingProps = snapPoints ? {snapPoints} : fitContentProps;
-	const dismissibleBackdrop = isDismissible ? renderBackdrop : renderFixedBackdrop;
+	const sheetBackdrop = isDismissible ? renderBackdrop : renderFixedBackdrop;
 
 	return (
 		<BottomSheetModal
-			backdropComponent={showBackdrop ? dismissibleBackdrop : undefined}
+			backdropComponent={showBackdrop ? sheetBackdrop : undefined}
 			{...sizingProps}
 			{...props}
 			// Set after the app props so a sheet that must not close can never be dragged away.
