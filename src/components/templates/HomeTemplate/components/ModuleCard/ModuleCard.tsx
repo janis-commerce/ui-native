@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
 		backgroundColor: grey[100],
 	},
 	disabled: {
-		opacity: 0.4,
+		opacity: 0.6,
 	},
 	iconContainer: {
 		backgroundColor: secondaryBlue.light,
@@ -68,7 +68,7 @@ const ModuleCard: FC<ModuleCardProps> = ({
 			disabled={disabled}
 			style={({pressed}) => [
 				cardLayout.card,
-				styles.shadow,
+				!disabled && styles.shadow,
 				pressed && styles.pressed,
 				disabled && styles.disabled,
 				style,

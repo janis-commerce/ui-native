@@ -12,9 +12,9 @@ export default {
 };
 
 const defaultUserInfo = {
-	name: 'Pablo Ortiz',
-	email: 'pablo.ortiz@janiscommerce.com',
-	avatarPlaceholder: 'PO',
+	name: 'John Doe',
+	email: 'john.doe@janiscommerce.com',
+	avatarPlaceholder: 'JD',
 };
 
 const defaultMenuItems = [
@@ -22,7 +22,7 @@ const defaultMenuItems = [
 	{id: 'settings', icon: 'gear', title: 'Configuración', onPress: () => {}},
 ];
 
-const defaultClient = {name: 'fizzmodarg'};
+const defaultClient = {name: 'Janis Commerce'};
 
 const Container = ({children}) => (
 	<View style={{flex: 1, width: 300, backgroundColor: '#fff'}}>{children}</View>
@@ -101,5 +101,27 @@ MinimalItems.args = {
 	onLogout: () => {},
 	logoutLabel: 'Cerrar sesión',
 	versionLabel: 'Versión 2.0.0',
+	loading: false,
+};
+
+export const WithClientLogo = (props) => (
+	<Container>
+		<Menu {...props} />
+	</Container>
+);
+
+WithClientLogo.storyName = 'With Client Logo';
+WithClientLogo.args = {
+	userInfo: defaultUserInfo,
+	menuItems: defaultMenuItems,
+	client: {
+		name: 'Janis Commerce',
+		logoUrl:
+			'https://cdn.id.janis.in/client-images/5ec2d43b70cd6700077c3aa1/964e3f17-17fd-4fa1-856f-79c5345176ae.png',
+		bgColor: '#FFFFFF',
+	},
+	onLogout: () => {},
+	logoutLabel: 'Cerrar sesión',
+	versionLabel: 'Versión 1.120.2.0',
 	loading: false,
 };
