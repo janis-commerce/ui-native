@@ -1,5 +1,6 @@
 import React, {FC, useState} from 'react';
 import {View, StyleSheet, ViewStyle} from 'react-native';
+import Image from 'atoms/Image';
 import Avatar from 'molecules/Avatar';
 import type {ClientInfo} from 'ts/interfaces/client';
 import {white} from 'theme/palette';
@@ -11,16 +12,13 @@ export interface ClientAvatarProps {
 	style?: ViewStyle;
 }
 
-export const LOGO_RATIO = 0.8;
+const LOGO_RATIO = 0.8;
 
 const styles = StyleSheet.create({
 	circle: {
 		justifyContent: 'center',
 		alignItems: 'center',
 		overflow: 'hidden',
-	},
-	logo: {
-		borderRadius: 0,
 	},
 });
 
@@ -41,16 +39,20 @@ const ClientAvatar: FC<ClientAvatarProps> = ({client, size, style}) => {
 		borderRadius: scaledForDevice(size / 2, moderateScale),
 	};
 
-	// The inner Avatar is squared off: its own circular clip is what cut the logos.
+	const logoSize = {
+		width: scaledForDevice(size * LOGO_RATIO, horizontalScale),
+		height: scaledForDevice(size * LOGO_RATIO, moderateScale),
+	};
+
+	// contain keeps non-square logos whole instead of cropping them to fill the box.
 	return (
 		<View style={[styles.circle, circleSize, {backgroundColor: validBgColor}, style]}>
-			<Avatar
-				customSize={size * LOGO_RATIO}
-				imageUrl={client.logoUrl}
-				placeholder={client.name}
-				bgColor="transparent"
-				style={styles.logo}
-				onErrorImg={() => setLogoFailed(true)}
+			<Image
+				accessibilityRole="image"
+				source={{uri: client.logoUrl}}
+				resizeMode="contain"
+				style={logoSize}
+				onError={() => setLogoFailed(true)}
 			/>
 		</View>
 	);
