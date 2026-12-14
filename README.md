@@ -157,6 +157,7 @@ const [isOpen, setIsOpen] = useState(false);
 - `isOpen`: `true` opens the sheet, `false` closes it with its animation.
 - `onClose`: called when the sheet closes without the screen asking for it (drag down, backdrop tap, Android back button). Set `isOpen` to `false` there, or the sheet cannot be opened again.
 - `showBackdrop` (default `true`): dims the screen behind and closes the sheet on tap.
+- `isDismissible` (default `true`): `false` keeps the sheet open on drag down, backdrop tap and Android back button, which is consumed without navigating the screen underneath. Only `isOpen={false}` closes it, with its animation, and `onClose` is not called. A `backdropComponent` passed by the app replaces this behavior on backdrop tap. With `showBackdrop={false}` the screen underneath still takes touches, so keep the backdrop if the user must not leave the screen.
 - Without `snapPoints` the sheet fits its content height. Pass `snapPoints` for scrollable content (`SwipeUpScrollView`, `SwipeUpFlatList`).
 - Any other prop goes straight to `BottomSheetModal` of `@gorhom/bottom-sheet` v4, e.g. `stackBehavior`: `replace` (default) minimizes the open sheet and brings it back when the new one closes, `push` opens on top of it. `onDismiss` is ignored: use `onClose`.
 

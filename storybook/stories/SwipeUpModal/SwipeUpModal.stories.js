@@ -158,6 +158,26 @@ export const CloseFromScreen = () => {
 CloseFromScreen.storyName = 'close from the screen';
 CloseFromScreen.decorators = [withProvider];
 
+export const NotDismissible = () => {
+	const [isOpen, setIsOpen] = useState(false);
+
+	return (
+		<View style={styles.screen}>
+			<Button value="Open sheet" onPress={() => setIsOpen(true)} />
+			<SwipeUpModal isOpen={isOpen} isDismissible={false}>
+				<SheetContent title="Confirm to continue">
+					<Typography>
+						Dragging down, tapping the backdrop or pressing back does not close it.
+					</Typography>
+					<Button value="Confirm" onPress={() => setIsOpen(false)} />
+				</SheetContent>
+			</SwipeUpModal>
+		</View>
+	);
+};
+NotDismissible.storyName = 'not dismissible';
+NotDismissible.decorators = [withProvider];
+
 export const TwoSheets = ({stackBehavior}) => {
 	const [isFirstOpen, setIsFirstOpen] = useState(false);
 	const [isSecondOpen, setIsSecondOpen] = useState(false);
