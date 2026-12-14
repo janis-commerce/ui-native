@@ -15,11 +15,23 @@ const renderBackdrop = (props: BottomSheetBackdropProps) => (
 	<BottomSheetBackdrop {...props} appearsOnIndex={0} disappearsOnIndex={-1} pressBehavior="close" />
 );
 
+// Hidden from screen readers: the library announces it as a button that closes the sheet.
+const renderFixedBackdrop = (props: BottomSheetBackdropProps) => (
+	<BottomSheetBackdrop
+		{...props}
+		appearsOnIndex={0}
+		disappearsOnIndex={-1}
+		pressBehavior="none"
+		accessible={false}
+	/>
+);
+
 const SwipeUpModal = ({
 	children,
 	isOpen,
 	onClose,
 	showBackdrop = true,
+	isDismissible = true,
 	snapPoints,
 	onChange,
 	...props
@@ -31,6 +43,10 @@ const SwipeUpModal = ({
 	// a gesture, the backdrop or the back button, and the screen must hear about it to stay in sync.
 	const isOpenRef = useRef(isOpen);
 	isOpenRef.current = isOpen;
+	// Read by the back listener so changing it does not register the listener again: the last one
+	// registered answers back first, and would jump ahead of a sheet pushed on top or the screen.
+	const isDismissibleRef = useRef(isDismissible);
+	isDismissibleRef.current = isDismissible;
 	// A screen without onClose keeps isOpen true after a gesture close, so back must stop being
 	// consumed once the sheet is actually gone.
 	const isPresentedRef = useRef(false);
@@ -83,6 +99,10 @@ const SwipeUpModal = ({
 			if (!isPresentedRef.current) {
 				return false;
 			}
+			// Consumed without closing, so a sheet the user must answer also keeps the screen below.
+			if (!isDismissibleRef.current) {
+				return true;
+			}
 			// A back pressed while the screen's close still runs is a user close, not a reopen.
 			isClosingByScreenRef.current = false;
 			modalRef.current?.dismiss();
@@ -129,12 +149,15 @@ const SwipeUpModal = ({
 		contentHeight: animatedContentHeight,
 	};
 	const sizingProps = snapPoints ? {snapPoints} : fitContentProps;
+	const dismissibleBackdrop = isDismissible ? renderBackdrop : renderFixedBackdrop;
 
 	return (
 		<BottomSheetModal
-			backdropComponent={showBackdrop ? renderBackdrop : undefined}
+			backdropComponent={showBackdrop ? dismissibleBackdrop : undefined}
 			{...sizingProps}
 			{...props}
+			// Set after the app props so a sheet that must not close can never be dragged away.
+			{...(!isDismissible && {enablePanDownToClose: false})}
 			ref={modalRef}
 			onChange={handleChange}
 			onDismiss={handleDismiss}>

@@ -6,4 +6,5 @@ export interface SwipeUpModalProps extends Omit<BottomSheetModalProps, 'children
 	isOpen: boolean;
 	onClose?: () => void;
 	showBackdrop?: boolean;
+	isDismissible?: boolean;
 }

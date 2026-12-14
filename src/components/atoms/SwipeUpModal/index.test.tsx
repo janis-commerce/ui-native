@@ -298,6 +298,52 @@ describe('SwipeUpModal', () => {
 			Platform.OS = 'ios';
 		});
 
+		it('consumes the press without closing the sheet when isDismissible is false', () => {
+			renderModal({isDismissible: false});
+
+			expect(pressBack()).toBe(true);
+			expect(dismiss).not.toHaveBeenCalled();
+		});
+
+		describe('isDismissible changes while the sheet is open', () => {
+			const setDismissible = (renderer: ReactTestRenderer, isDismissible: boolean) =>
+				act(() => {
+					renderer.update(
+						<SwipeUpModalProvider>
+							<SwipeUpModal isOpen isDismissible={isDismissible}>
+								{content}
+							</SwipeUpModal>
+						</SwipeUpModalProvider>
+					);
+				});
+
+			it('closes on back and on pan down once it changes to true', () => {
+				const renderer = renderModal({isDismissible: false});
+				setDismissible(renderer, true);
+
+				expect(pressBack()).toBe(true);
+				expect(dismiss).toHaveBeenCalledTimes(1);
+				expect(getModalProps(renderer).enablePanDownToClose).toBeUndefined();
+			});
+
+			it('stays open on back and on pan down once it changes to false', () => {
+				const renderer = renderModal();
+				setDismissible(renderer, false);
+
+				expect(pressBack()).toBe(true);
+				expect(dismiss).not.toHaveBeenCalled();
+				expect(getModalProps(renderer).enablePanDownToClose).toBe(false);
+			});
+
+			it('keeps the back listener registered only once', () => {
+				const renderer = renderModal({isDismissible: false});
+				setDismissible(renderer, true);
+
+				expect(addEventListener).toHaveBeenCalledTimes(1);
+				expect(remove).not.toHaveBeenCalled();
+			});
+		});
+
 		it('is not listened to outside Android', () => {
 			Platform.OS = 'web';
 			renderModal();
@@ -355,6 +401,64 @@ describe('SwipeUpModal', () => {
 
 			expect(pressBack()).toBe(false);
 			expect(dismiss).not.toHaveBeenCalled();
+		});
+	});
+
+	describe('isDismissible', () => {
+		const renderBackdrop = (renderer: ReactTestRenderer) =>
+			getModalProps(renderer).backdropComponent({} as BottomSheetBackdropProps) as ReactElement<{
+				pressBehavior: string;
+			}>;
+
+		it('keeps the library pan-down close and the closing backdrop by default', () => {
+			const renderer = renderModal();
+
+			expect(getModalProps(renderer).enablePanDownToClose).toBeUndefined();
+			expect(renderBackdrop(renderer).props.pressBehavior).toBe('close');
+		});
+
+		it('disables the pan-down close when it is false, even if the app enables it', () => {
+			const renderer = renderModal({isDismissible: false, enablePanDownToClose: true});
+
+			expect(getModalProps(renderer).enablePanDownToClose).toBe(false);
+		});
+
+		it('renders a backdrop that does not close the sheet on press when it is false', () => {
+			const renderer = renderModal({isDismissible: false});
+			const backdrop = renderBackdrop(renderer);
+
+			expect(backdrop.type).toBe(BottomSheetBackdrop);
+			expect(backdrop.props).toMatchObject({
+				appearsOnIndex: 0,
+				disappearsOnIndex: -1,
+				pressBehavior: 'none',
+				accessible: false,
+			});
+		});
+
+		it('renders no backdrop when it is false and showBackdrop is false', () => {
+			const renderer = renderModal({isDismissible: false, showBackdrop: false});
+
+			expect(getModalProps(renderer).backdropComponent).toBeUndefined();
+		});
+
+		it('lets the screen close the sheet when it is false', () => {
+			const onClose = jest.fn();
+			const renderer = renderModal({isDismissible: false, onClose});
+
+			act(() => {
+				renderer.update(
+					<SwipeUpModalProvider>
+						<SwipeUpModal isOpen={false} isDismissible={false} onClose={onClose}>
+							{content}
+						</SwipeUpModal>
+					</SwipeUpModalProvider>
+				);
+			});
+			act(() => getModalProps(renderer).onDismiss());
+
+			expect(dismiss).toHaveBeenCalledTimes(1);
+			expect(onClose).not.toHaveBeenCalled();
 		});
 	});
 
