@@ -49,6 +49,30 @@ const bottomSheetPrebundlePlugin = {
 	},
 };
 
+// Same reason for gesture-handler's ReanimatedSwipeable (SwipeableActions): its animated styles are worklets.
+const reanimatedSwipeablePrebundlePlugin = {
+	name: 'reanimated-swipeable-prebundle',
+	setup(build) {
+		build.onLoad(
+			{
+				filter:
+					/react-native-gesture-handler\/lib\/module\/components\/ReanimatedSwipeable\/.*\.js$/,
+			},
+			async ({path: filePath}) => {
+				const {transformAsync} = await import('@babel/core');
+				const source = await fs.promises.readFile(filePath, 'utf8');
+				const {code} = await transformAsync(source, {
+					filename: filePath,
+					babelrc: false,
+					configFile: false,
+					plugins: ['react-native-reanimated/plugin'],
+				});
+				return {contents: code, loader: 'jsx'};
+			}
+		);
+	},
+};
+
 export default {
 	stories: ['../storybook/stories/**/*.stories.@(js|jsx|ts|tsx)'],
 	addons: ['@storybook/addon-docs'],
@@ -73,6 +97,7 @@ export default {
 				plugins: [
 					...(config.optimizeDeps?.esbuildOptions?.plugins || []),
 					bottomSheetPrebundlePlugin,
+					reanimatedSwipeablePrebundlePlugin,
 				],
 			},
 		},
