@@ -1,7 +1,7 @@
 import React from 'react';
 import {create, act, ReactTestInstance} from 'react-test-renderer';
 import {View, Text, ScrollView, Modal} from 'react-native';
-import Avatar from 'molecules/Avatar';
+import ClientAvatar from 'molecules/ClientAvatar';
 import {MenuProvider} from 'organisms/Menu';
 import {ModuleCardSkeleton} from './components/ModuleCard';
 import HomeTemplate from './index';
@@ -135,10 +135,10 @@ describe('HomeTemplate component', () => {
 		const {root} = create(
 			<HomeTemplate
 				{...defaultProps}
-				client={{name: 'fizzmodarg', logoUrl: 'https://example.com/logo.png'}}
+				client={{name: 'Janis Commerce', logoUrl: 'https://example.com/logo.png'}}
 			/>
 		);
-		expect(root.findByType(Avatar).props.imageUrl).toBe('https://example.com/logo.png');
+		expect(root.findByType(ClientAvatar).props.client.logoUrl).toBe('https://example.com/logo.png');
 	});
 
 	it('renders disabled modules after enabled ones', () => {

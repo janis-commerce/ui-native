@@ -2,6 +2,7 @@ import React, {FC, ReactElement} from 'react';
 import {View, StyleSheet} from 'react-native';
 import Typography from 'atoms/Typography';
 import Avatar from 'molecules/Avatar';
+import ClientAvatar from 'molecules/ClientAvatar';
 import Svg from 'atoms/Svg';
 import List, {TypeList} from 'atoms/List';
 import Skeleton from 'atoms/Skeleton';
@@ -138,12 +139,7 @@ const MenuSkeleton: FC = () => (
 
 const ClientRow: FC<{client: ClientInfo; testID?: string}> = ({client, testID}) => (
 	<View style={styles.clientRow} testID={testID}>
-		<Avatar
-			customSize={validAvatarSize}
-			imageUrl={client.logoUrl}
-			placeholder={client.name}
-			bgColor={white.dark}
-		/>
+		<ClientAvatar client={client} size={validAvatarSize} />
 		<Typography
 			type="title"
 			size="mediumRegular"
@@ -183,7 +179,7 @@ const Menu: FC<MenuProps> = ({
 						customSize={validAvatarSize}
 						imageUrl={userInfo.avatarUrl}
 						placeholder={userInfo.avatarPlaceholder || userInfo.name}
-						bgColor={userInfo.avatarBgColor}
+						bgColor={userInfo.avatarBgColor || white.dark}
 					/>
 					<View style={styles.userTextColumn}>
 						<Typography type="body" size="large" style={styles.userName}>

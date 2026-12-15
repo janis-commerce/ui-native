@@ -1,6 +1,6 @@
 import React from 'react';
 import {create, act} from 'react-test-renderer';
-import {Pressable} from 'react-native';
+import {Pressable, StyleSheet} from 'react-native';
 import Skeleton from 'atoms/Skeleton';
 import {ModuleCard, ModuleCardSkeleton} from './index';
 
@@ -43,6 +43,23 @@ describe('ModuleCard component', () => {
 		const {root} = create(<ModuleCard {...defaultProps} disabled />);
 		const pressable = root.findByType(Pressable);
 		expect(pressable.props.disabled).toBe(true);
+	});
+
+	it('shows the disabled card faded, without shadow and with the same white background', () => {
+		const getStyle = (disabled: boolean) =>
+			StyleSheet.flatten(
+				create(<ModuleCard {...defaultProps} disabled={disabled} />)
+					.root.findByType(Pressable)
+					.props.style({pressed: false})
+			);
+		const enabledStyle = getStyle(false);
+		const disabledStyle = getStyle(true);
+
+		expect(enabledStyle.elevation).toBe(2);
+		expect(disabledStyle.opacity).toBe(0.6);
+		expect(disabledStyle.elevation).toBeUndefined();
+		expect(disabledStyle.shadowOpacity).toBeUndefined();
+		expect(disabledStyle.backgroundColor).toBe(enabledStyle.backgroundColor);
 	});
 
 	it('renders badge when provided', () => {
