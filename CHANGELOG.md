@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] 2026-12-15
+
+### Added
+
+- `SwipeUpModal` can be made non-dismissible with `isDismissible={false}`, so the user must answer it: dragging down, tapping outside or pressing back no longer closes it
+
+### Fixed
+
+- `HomeTemplate` header and `Menu` show the client logo whole and centered on the client's color, and disabled modules no longer look raised
+
+### Removed
+
+- **BREAKING** `HomeTemplate`'s `avatarBgColor` prop: pass the color as `client.bgColor` instead
+
 ## [2.10.0] 2026-12-09
 
 ### Added
