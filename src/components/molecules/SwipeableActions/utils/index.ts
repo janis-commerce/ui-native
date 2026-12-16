@@ -1,5 +1,5 @@
 import type {SwipeableMethods} from 'react-native-gesture-handler/ReanimatedSwipeable';
-import type {SwipeableAction} from '../types';
+import type {SwipeableAction} from 'molecules/SwipeableActions/types';
 
 // Shared by every SwipeableActions in the app, so opening a row can close the one left open,
 // without screens having to wrap their lists in a provider.

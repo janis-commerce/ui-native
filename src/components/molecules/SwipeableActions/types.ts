@@ -17,6 +17,10 @@ export interface SwipeableAction {
 }
 
 export interface SwipeableActionsProps {
+	/**
+	 * The card. While actions are open its side next to them is squared through `style`, so it has
+	 * to be a single element that applies `style` to its root (MainCardList and BaseCardList do).
+	 */
 	children: ReactNode;
 	/** Revealed when the row is swiped to the left. */
 	rightActions?: SwipeableAction[];

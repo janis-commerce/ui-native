@@ -237,6 +237,17 @@ describe('SwipeableActions', () => {
 			expect(getCard(tree).props.style).toEqual({borderRadius: 16});
 		});
 
+		it('leaves a Fragment untouched, since it takes no style', () => {
+			const tree = renderCard(
+				<>
+					<View testID="card" style={{borderRadius: 16}} />
+				</>
+			);
+
+			openRight(true);
+			expect(getCard(tree).props.style).toEqual({borderRadius: 16});
+		});
+
 		it('leaves children that are not an element untouched', () => {
 			const tree = renderCard('Fila');
 

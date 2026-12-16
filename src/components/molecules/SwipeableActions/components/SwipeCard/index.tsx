@@ -1,6 +1,7 @@
 import React, {
 	cloneElement,
 	forwardRef,
+	Fragment,
 	isValidElement,
 	ReactElement,
 	ReactNode,
@@ -8,7 +9,7 @@ import React, {
 	useState,
 } from 'react';
 import {StyleProp, ViewStyle} from 'react-native';
-import {ActionsSide, getNextOpenSide, getSquaredCardStyle} from '../../utils';
+import {ActionsSide, getNextOpenSide, getSquaredCardStyle} from 'molecules/SwipeableActions/utils';
 
 type StyledElement = ReactElement<{style?: StyleProp<ViewStyle>}>;
 
@@ -36,7 +37,8 @@ const SwipeCard = forwardRef<SwipeCardHandle, SwipeCardProps>(({children}, ref) 
 
 	// The card is the app's, so its side next to the open actions is squared through its own style.
 	const squaredCardStyle = getSquaredCardStyle(openSide);
-	if (!squaredCardStyle || !isValidElement(children)) {
+	// A Fragment takes no style, so there is no card to square.
+	if (!squaredCardStyle || !isValidElement(children) || children.type === Fragment) {
 		return <>{children}</>;
 	}
 	const card = children as StyledElement;

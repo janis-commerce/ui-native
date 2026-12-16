@@ -4,12 +4,17 @@ import type {SharedValue} from 'react-native-reanimated';
 import ReanimatedSwipeable, {
 	SwipeableMethods,
 } from 'react-native-gesture-handler/ReanimatedSwipeable';
-import ActionsPanel from './components/ActionsPanel';
-import SwipeCard, {SwipeCardHandle} from './components/SwipeCard';
-import {ActionsSide, clearOpenRow, getValidActions, setOpenRow} from './utils';
-import type {SwipeableAction, SwipeableActionsProps} from './types';
+import ActionsPanel from 'molecules/SwipeableActions/components/ActionsPanel';
+import SwipeCard, {SwipeCardHandle} from 'molecules/SwipeableActions/components/SwipeCard';
+import {
+	ActionsSide,
+	clearOpenRow,
+	getValidActions,
+	setOpenRow,
+} from 'molecules/SwipeableActions/utils';
+import type {SwipeableAction, SwipeableActionsProps} from 'molecules/SwipeableActions/types';
 
-export type {SwipeableAction, SwipeableActionsProps} from './types';
+export type {SwipeableAction, SwipeableActionsProps} from 'molecules/SwipeableActions/types';
 
 // Same radius as BaseCardList.
 const DEFAULT_RADIUS = 16;

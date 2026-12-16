@@ -1,7 +1,7 @@
 import React from 'react';
 import {act, create, ReactTestRenderer} from 'react-test-renderer';
 import BaseButton from 'atoms/BaseButton';
-import type {SwipeableAction} from '../../types';
+import type {SwipeableAction} from 'molecules/SwipeableActions/types';
 import ActionsPanel from './index';
 
 // The component imports it by name, so spying on the module object reaches it.

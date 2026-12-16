@@ -5,7 +5,7 @@ import Icon from 'atoms/Icon';
 import Typography from 'atoms/Typography';
 import {base, primary} from 'theme/palette';
 import {horizontalScale, scaledForDevice, verticalScale} from 'scale';
-import type {SwipeableAction} from '../../types';
+import type {SwipeableAction} from 'molecules/SwipeableActions/types';
 
 // Provisional look until Design defines the action button.
 const validMinWidth = scaledForDevice(72, horizontalScale);

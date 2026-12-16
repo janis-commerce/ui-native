@@ -1,9 +1,9 @@
 import React, {FC} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {runOnJS, SharedValue, useAnimatedReaction} from 'react-native-reanimated';
-import ActionButton from '../ActionButton';
-import type {ActionsSide} from '../../utils';
-import type {SwipeableAction} from '../../types';
+import ActionButton from 'molecules/SwipeableActions/components/ActionButton';
+import type {ActionsSide} from 'molecules/SwipeableActions/utils';
+import type {SwipeableAction} from 'molecules/SwipeableActions/types';
 
 const styles = StyleSheet.create({
 	actions: {

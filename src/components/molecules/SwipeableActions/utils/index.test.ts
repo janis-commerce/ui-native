@@ -1,5 +1,5 @@
 import type {SwipeableMethods} from 'react-native-gesture-handler/ReanimatedSwipeable';
-import type {SwipeableAction} from '../types';
+import type {SwipeableAction} from 'molecules/SwipeableActions/types';
 
 type Utils = typeof import('./index');
 
