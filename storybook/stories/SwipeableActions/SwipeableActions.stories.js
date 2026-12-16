@@ -6,7 +6,7 @@ import MainCardList from 'molecules/MainCardList';
 import Icon from 'atoms/Icon';
 import StatusChip from 'atoms/StatusChip';
 import Typography from 'atoms/Typography';
-import {black, error, grey, primary, success, warning} from 'theme/palette';
+import {base, black, error, grey, primary, success, warning} from 'theme/palette';
 
 export default {
 	title: 'Components/SwipeableActions',
@@ -23,6 +23,18 @@ const styles = StyleSheet.create({
 		paddingHorizontal: 16,
 		marginBottom: 12,
 	},
+	// The row clips the card, so the shadow lives on the row. Without borderRadius it uses 16.
+	row: {
+		backgroundColor: base.white,
+		elevation: 2,
+		shadowColor: black.main,
+		shadowOpacity: 0.15,
+		shadowRadius: 4,
+		shadowOffset: {width: 0, height: 2},
+	},
+	smallRadius: {
+		borderRadius: 8,
+	},
 	cardRow: {
 		flexDirection: 'row',
 		alignItems: 'center',
@@ -37,6 +49,7 @@ const styles = StyleSheet.create({
 	},
 	hint: {
 		paddingHorizontal: 16,
+		marginBottom: 8,
 	},
 });
 
@@ -46,8 +59,9 @@ const statusConfig = {
 	positioned: {label: 'Posicionado', color: success.main},
 };
 
-const MovementCard = ({movement}) => (
+const MovementCard = ({movement, style}) => (
 	<MainCardList
+		style={style}
 		displayId={movement.id}
 		blocks={[
 			{
@@ -76,10 +90,10 @@ const Screen = ({children}) => (
 	<GestureHandlerRootView style={styles.screen}>{children}</GestureHandlerRootView>
 );
 
-const Card = ({movement, ...props}) => (
+const Card = ({movement, rowStyle, cardStyle, ...props}) => (
 	<View style={styles.cardWrapper}>
-		<SwipeableActions {...props}>
-			<MovementCard movement={movement} />
+		<SwipeableActions style={[styles.row, rowStyle]} {...props}>
+			<MovementCard movement={movement} style={cardStyle} />
 		</SwipeableActions>
 	</View>
 );
@@ -137,6 +151,38 @@ export const WithoutActions = () => (
 
 WithoutActions.storyName = 'Without actions';
 
+const start = {
+	title: 'Iniciar',
+	icon: 'arrow_circle_right',
+	color: primary.main,
+	onPress: () => {},
+};
+const cancel = {
+	title: 'Cancelar',
+	icon: 'cross_small_circle',
+	color: error.main,
+	onPress: () => {},
+};
+
+// One card per case. The row radius comes from style; the card has to use the same one.
+export const Variants = () => (
+	<Screen>
+		<Hint>Radio 16 por defecto (sin borderRadius en style)</Hint>
+		<Card movement={movement} rightActions={[start]} />
+		<Hint>Radio 8 (style de la fila y de la card)</Hint>
+		<Card
+			movement={{...movement, id: 'MOV-0002'}}
+			rowStyle={styles.smallRadius}
+			cardStyle={styles.smallRadius}
+			rightActions={[start]}
+		/>
+		<Hint>Acciones en ambos lados</Hint>
+		<Card movement={{...movement, id: 'MOV-0003'}} leftActions={[cancel]} rightActions={[start]} />
+		<Hint>Más de una acción</Hint>
+		<Card movement={{...movement, id: 'MOV-0004'}} rightActions={[start, cancel]} />
+	</Screen>
+);
+
 const initialMovements = [
 	movement,
 	{
@@ -169,50 +215,69 @@ export const List = () => {
 	const setStatus = (id, status) =>
 		setMovements((current) => current.map((item) => (item.id === id ? {...item, status} : item)));
 
+	const cancel = (item) => ({
+		title: 'Cancelar',
+		icon: 'cross_small_circle',
+		color: error.main,
+		onPress: () => {
+			setMovements((current) => current.filter(({id}) => id !== item.id));
+			setLastAction(`${item.id} cancelado`);
+		},
+	});
+
+	// A mix of sides per status: two actions on one side, both sides and only the left one.
 	const getActions = (item) => {
 		if (item.status === 'pending') {
-			return [
-				{
-					title: 'Iniciar',
-					icon: 'arrow_circle_right',
-					color: primary.main,
-					onPress: () => {
-						setStatus(item.id, 'started');
-						setLastAction(`${item.id} iniciado`);
+			return {
+				rightActions: [
+					{
+						title: 'Iniciar',
+						icon: 'arrow_circle_right',
+						color: primary.main,
+						onPress: () => {
+							setStatus(item.id, 'started');
+							setLastAction(`${item.id} iniciado`);
+						},
 					},
-				},
-				{
-					title: 'Cancelar',
-					icon: 'cross_small_circle',
-					color: error.main,
-					onPress: () => {
-						setMovements((current) => current.filter(({id}) => id !== item.id));
-						setLastAction(`${item.id} cancelado`);
-					},
-				},
-			];
+					cancel(item),
+				],
+			};
 		}
 		if (item.status === 'started') {
-			return [
+			return {
+				leftActions: [cancel(item)],
+				rightActions: [
+					{
+						title: 'Posicionar',
+						icon: 'check_circle',
+						color: success.main,
+						onPress: () => {
+							setStatus(item.id, 'positioned');
+							setLastAction(`${item.id} posicionado`);
+						},
+					},
+				],
+			};
+		}
+		return {
+			leftActions: [
 				{
-					title: 'Posicionar',
-					icon: 'check_circle',
-					color: success.main,
+					title: 'Deshacer',
+					icon: 'arrow_circle_left',
+					color: warning.main,
 					onPress: () => {
-						setStatus(item.id, 'positioned');
-						setLastAction(`${item.id} posicionado`);
+						setStatus(item.id, 'started');
+						setLastAction(`${item.id} vuelto a iniciado`);
 					},
 				},
-			];
-		}
-		// Positioned movements have no actions, so the card doesn't swipe.
-		return [];
+			],
+		};
 	};
 
 	return (
 		<Screen>
 			{movements.map((item) => (
-				<Card key={item.id} movement={item} rightActions={getActions(item)} />
+				<Card key={item.id} movement={item} {...getActions(item)} />
 			))}
 			<Hint>
 				{lastAction
