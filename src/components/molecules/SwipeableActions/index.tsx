@@ -16,7 +16,7 @@ import type {SwipeableAction, SwipeableActionsProps} from 'molecules/SwipeableAc
 
 export type {SwipeableAction, SwipeableActionsProps} from 'molecules/SwipeableActions/types';
 
-// Same radius as BaseCardList.
+// Design's radius for list cards.
 const DEFAULT_RADIUS = 16;
 
 const SwipeableActions: FC<SwipeableActionsProps> = ({
@@ -61,8 +61,11 @@ const SwipeableActions: FC<SwipeableActionsProps> = ({
 	const borderRadius = StyleSheet.flatten(style)?.borderRadius ?? DEFAULT_RADIUS;
 	const containerStyle = useMemo(() => ({borderRadius}), [borderRadius]);
 
+	// Without actions the row keeps its style, so it lines up with the rows that have them.
+	const rowStyle = [{borderRadius: DEFAULT_RADIUS}, style];
+
 	if (!hasActions) {
-		return <>{children}</>;
+		return <View style={rowStyle}>{children}</View>;
 	}
 
 	const handlePress = (action: SwipeableAction) => {
@@ -87,7 +90,7 @@ const SwipeableActions: FC<SwipeableActionsProps> = ({
 	};
 
 	return (
-		<View style={[{borderRadius: DEFAULT_RADIUS}, style]}>
+		<View style={rowStyle}>
 			<ReanimatedSwipeable
 				ref={rowRef}
 				testID={testID}

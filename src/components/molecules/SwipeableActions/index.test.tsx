@@ -39,15 +39,17 @@ describe('SwipeableActions', () => {
 
 	beforeEach(() => jest.clearAllMocks());
 
-	it('renders only the children, without swipe, when there are no valid actions', () => {
+	it('renders the children without swipe, keeping the row style, when there are no valid actions', () => {
 		// The ignored-action warning is covered in utils; here it would only add noise.
 		const consoleWarn = jest.spyOn(console, 'warn').mockImplementation(() => {});
 		const invalid = {title: 'Eliminar', icon: 'trash'} as unknown as SwipeableAction;
-		const tree = render({rightActions: [invalid], leftActions: []});
+		const rowStyle = {marginBottom: 8};
+		const tree = render({rightActions: [invalid], leftActions: [], style: rowStyle});
 		consoleWarn.mockRestore();
 
 		expect(tree.root.findAllByType(ReanimatedSwipeable)).toHaveLength(0);
 		expect(tree.root.findByType(Text).props.children).toBe('Fila');
+		expect(tree.root.findAllByType(View)[0].props.style).toEqual([{borderRadius: 16}, rowStyle]);
 	});
 
 	it('renders the children inside the swipeable with overshoot disabled', () => {
