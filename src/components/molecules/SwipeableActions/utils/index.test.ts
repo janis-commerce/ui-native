@@ -154,3 +154,38 @@ describe('SwipeableActions utils', () => {
 		});
 	});
 });
+
+describe('SwipeableActions shape utils', () => {
+	const {getSquaredCardStyle, getNextOpenSide} = loadUtils();
+
+	describe('getSquaredCardStyle', () => {
+		it('keeps the card as is while no side is open', () => {
+			expect(getSquaredCardStyle(null)).toBeNull();
+		});
+
+		it('squares the card side next to the open actions', () => {
+			expect(getSquaredCardStyle('left')).toEqual({
+				borderTopLeftRadius: 0,
+				borderBottomLeftRadius: 0,
+			});
+			expect(getSquaredCardStyle('right')).toEqual({
+				borderTopRightRadius: 0,
+				borderBottomRightRadius: 0,
+			});
+		});
+	});
+
+	describe('getNextOpenSide', () => {
+		it('takes the side that opens', () => {
+			expect(getNextOpenSide(null, 'right', true)).toBe('right');
+		});
+
+		it('clears the side that closes', () => {
+			expect(getNextOpenSide('right', 'right', false)).toBeNull();
+		});
+
+		it('keeps the open side when the other one reports closed', () => {
+			expect(getNextOpenSide('left', 'right', false)).toBe('left');
+		});
+	});
+});

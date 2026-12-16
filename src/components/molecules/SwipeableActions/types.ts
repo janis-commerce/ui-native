@@ -1,4 +1,5 @@
 import {ReactNode} from 'react';
+import {StyleProp, ViewStyle} from 'react-native';
 
 export interface SwipeableAction {
 	/** React key of the action. Takes precedence over `id`; without either, the action's index is used (same as FlatList). */
@@ -21,5 +22,11 @@ export interface SwipeableActionsProps {
 	rightActions?: SwipeableAction[];
 	/** Revealed when the row is swiped to the right. */
 	leftActions?: SwipeableAction[];
+	/**
+	 * Style of the row (radius, shadow, margins). The row clips the card and the actions with its
+	 * borderRadius (16 by default), so the shadow goes here and not on the card. Android needs a
+	 * backgroundColor for the shadow to show.
+	 */
+	style?: StyleProp<ViewStyle>;
 	testID?: string;
 }

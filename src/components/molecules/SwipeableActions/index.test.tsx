@@ -57,9 +57,18 @@ describe('SwipeableActions', () => {
 		expect(swipeable.props.testID).toBe('row');
 		expect(swipeable.props.overshootLeft).toBe(false);
 		expect(swipeable.props.overshootRight).toBe(false);
+		expect(swipeable.props.containerStyle).toEqual({borderRadius: 16});
 		expect(
 			swipeable.findAll((node) => node.type === Text && node.props.children === 'Fila')
 		).not.toHaveLength(0);
+	});
+
+	it('applies the style to the row and clips with its radius', () => {
+		const style = {borderRadius: 8, elevation: 2, backgroundColor: base.white};
+		const tree = render({rightActions: [remove], style});
+
+		expect(tree.root.findAllByType(View)[0].props.style).toEqual([{borderRadius: 16}, style]);
+		expect(getSwipeable(tree).props.containerStyle).toEqual({borderRadius: 8});
 	});
 
 	it('does not let a side without actions be swiped', () => {
@@ -188,6 +197,51 @@ describe('SwipeableActions', () => {
 			expect(firstRow.close).not.toHaveBeenCalled();
 
 			act(() => getSwipeable(second).props.onSwipeableClose());
+		});
+	});
+	describe('card shape while open', () => {
+		const Reanimated = require('react-native-reanimated');
+		type React2 = (isOpen: boolean, wasOpen: boolean | null) => void;
+		let reactions: React2[];
+
+		beforeEach(() => {
+			reactions = [];
+			jest.spyOn(Reanimated, 'useAnimatedReaction').mockImplementation((...args: unknown[]) => {
+				reactions.push(args[1] as React2);
+			});
+		});
+
+		afterEach(() => jest.restoreAllMocks());
+
+		const renderCard = (children: React.ReactNode) => {
+			let tree: ReactTestRenderer;
+			act(() => {
+				tree = create(<SwipeableActions rightActions={[remove]}>{children}</SwipeableActions>);
+			});
+			return tree!;
+		};
+		const getCard = (tree: ReactTestRenderer) => tree.root.findByProps({testID: 'card'});
+		const openRight = (isOpen: boolean) =>
+			act(() => reactions[reactions.length - 1](isOpen, !isOpen));
+
+		it('squares the card side next to the open actions and restores it on close', () => {
+			const tree = renderCard(<View testID="card" style={{borderRadius: 16}} />);
+
+			openRight(true);
+			expect(getCard(tree).props.style).toEqual([
+				{borderRadius: 16},
+				{borderTopRightRadius: 0, borderBottomRightRadius: 0},
+			]);
+
+			openRight(false);
+			expect(getCard(tree).props.style).toEqual({borderRadius: 16});
+		});
+
+		it('leaves children that are not an element untouched', () => {
+			const tree = renderCard('Fila');
+
+			openRight(true);
+			expect(tree.root.findAllByType(ReanimatedSwipeable)).toHaveLength(1);
 		});
 	});
 });

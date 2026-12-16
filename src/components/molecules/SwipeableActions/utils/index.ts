@@ -57,3 +57,26 @@ export const getValidActions = (actions?: SwipeableAction[]) => {
 		return !missing.length;
 	});
 };
+
+export type ActionsSide = 'left' | 'right';
+
+const SQUARED_CARD_SIDES = {
+	left: {borderTopLeftRadius: 0, borderBottomLeftRadius: 0},
+	right: {borderTopRightRadius: 0, borderBottomRightRadius: 0},
+};
+
+// The card side touching the open actions goes straight, so card and actions read as one piece.
+export const getSquaredCardStyle = (openSide: ActionsSide | null) =>
+	openSide ? SQUARED_CARD_SIDES[openSide] : null;
+
+// A side closing only clears the open side if it was that one.
+export const getNextOpenSide = (
+	current: ActionsSide | null,
+	side: ActionsSide,
+	isOpen: boolean
+): ActionsSide | null => {
+	if (isOpen) {
+		return side;
+	}
+	return current === side ? null : current;
+};
