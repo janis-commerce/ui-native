@@ -36,6 +36,7 @@ import MainCardList from 'molecules/MainCardList';
 import Input from 'molecules/Input';
 import BaseDetail from 'molecules/BaseDetail';
 import OptionsMenu from 'molecules/OptionsMenu';
+import SwipeableActions from 'molecules/SwipeableActions';
 
 // Organisms
 import ScreenActions from 'organisms/ScreenActions';
@@ -100,6 +101,7 @@ export {
 	ProductDetail,
 	MenuButton,
 	OptionsMenu,
+	SwipeableActions,
 	MenuProvider,
 	useMenu,
 	Drawer,

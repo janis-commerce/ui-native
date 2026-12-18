@@ -15,7 +15,7 @@ const BaseCardList: FC<BaseCardListProps> = ({children, isSelected = false, styl
 	const styles = StyleSheet.create({
 		container: {
 			backgroundColor: palette.base.white,
-			borderRadius: 20,
+			borderRadius: 16,
 			width: '100%',
 			padding: 16,
 			elevation: 2,

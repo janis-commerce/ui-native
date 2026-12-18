@@ -80,6 +80,35 @@ jest.mock('react-native-gesture-handler', () => {
 	};
 });
 
+// Renders both action panels inline so tests reach the buttons without simulating a drag.
+// Each instance gets its own close/openLeft/openRight/reset mocks through the ref, also exposed
+// as the `swipeableMethods` prop of the rendered View so tests can assert on them.
+jest.mock('react-native-gesture-handler/ReanimatedSwipeable', () => {
+	const React = require('react');
+	const {View} = require('react-native');
+	const MockReanimatedSwipeable = React.forwardRef(
+		({children, renderLeftActions, renderRightActions, ...props}, ref) => {
+			const methods = React.useMemo(
+				() => ({close: jest.fn(), openLeft: jest.fn(), openRight: jest.fn(), reset: jest.fn()}),
+				[]
+			);
+			React.useImperativeHandle(ref, () => methods, [methods]);
+			return React.createElement(
+				View,
+				{...props, swipeableMethods: methods},
+				renderLeftActions ? renderLeftActions(undefined, undefined, methods) : null,
+				children,
+				renderRightActions ? renderRightActions(undefined, undefined, methods) : null
+			);
+		}
+	);
+	return {
+		__esModule: true,
+		default: MockReanimatedSwipeable,
+		SwipeDirection: {LEFT: 'left', RIGHT: 'right'},
+	};
+});
+
 jest.mock('react-native-safe-area-context', () => {
 	const View = require('react-native').View;
 	return {
